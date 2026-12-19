@@ -1,0 +1,61 @@
+
+const MODEL = "@cf/meta/llama-3.1-8b-instruct";
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+
+    // Backend health check
+    if (url.pathname === "/api/chat" && request.method === "GET") {
+      return Response.json({
+        service: "JARVIS Backend",
+        status: "running",
+        aiBinding: Boolean(env.AI),
+        message: "Backend is responding."
+      });
+    }
+
+    // AI chat endpoint
+    if (url.pathname === "/api/chat" && request.method === "POST") {
+      try {
+        if (!env.AI) {
+          throw new Error("Workers AI binding AI is missing.");
+        }
+
+        const body = await request.json();
+        const message = body.message;
+
+        if (typeof message !== "string" || !message.trim()) {
+          return Response.json(
+            { error: "A message is required." },
+            { status: 400 }
+          );
+        }
+
+        const result = await env.AI.run(MODEL, {
+          messages: [
+            {
+              role: "system",
+              content: "You are JARVIS, a helpful personal AI assistant."
+            },
+            {
+              role: "user",
+              content: message
+            }
+          ]
+        });
+
+        return Response.json({
+          reply: result.response || "No response received."
+        });
+
+      } catch (error) {
+        return Response.json({
+          error: error.message || "AI request failed."
+        }, { status: 500 });
+      }
+    }
+
+    return env.ASSETS.fetch(request);
+  }
+};
