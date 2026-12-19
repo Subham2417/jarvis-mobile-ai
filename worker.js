@@ -1,5 +1,5 @@
 
-const MODEL = "@cf/google/gemma-4-26b-a4b-it";
+const MODEL = "@cf/meta/llama-3.1-8b-instruct";
 
 export default {
   async fetch(request, env) {
@@ -32,36 +32,7 @@ export default {
           );
         }
 
-        
-const result = await env.AI.run(MODEL, {
-  messages: [
-    {
-      role: "system",
-      content: "You are JARVIS, a helpful personal AI assistant."
-    },
-    {
-      role: "user",
-      content: message
-    }
-  ]
-});
-
-const reply =
-  typeof result === "string"
-    ? result
-    : result?.response;
-
-return Response.json({
-  reply: reply || "AI returned an empty response.",
-  debug: {
-    resultType: typeof result,
-    resultKeys:
-      result && typeof result === "object"
-        ? Object.keys(result)
-        : []
-  }
-});
-
+        const result = await env.AI.run(MODEL, {
           messages: [
             {
               role: "system",
@@ -74,21 +45,20 @@ return Response.json({
           ]
         });
 
-        return Response.json({
-          const reply =
-  typeof result === "string"
-    ? result
-    : result?.response;
+        const reply =
+          typeof result === "string"
+            ? result
+            : result?.response;
 
-return Response.json({
-  reply: reply || "AI returned an empty response.",
-  debug: {
-    resultType: typeof result,
-    resultKeys: result && typeof result === "object"
-      ? Object.keys(result)
-      : []
-  }
-});
+        return Response.json({
+          reply: reply || "AI returned an empty response.",
+          debug: {
+            resultType: typeof result,
+            resultKeys:
+              result && typeof result === "object"
+                ? Object.keys(result)
+                : []
+          }
         });
 
       } catch (error) {
