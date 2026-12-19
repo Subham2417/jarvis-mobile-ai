@@ -32,7 +32,36 @@ export default {
           );
         }
 
-        const result = await env.AI.run(MODEL, {
+        
+const result = await env.AI.run(MODEL, {
+  messages: [
+    {
+      role: "system",
+      content: "You are JARVIS, a helpful personal AI assistant."
+    },
+    {
+      role: "user",
+      content: message
+    }
+  ]
+});
+
+const reply =
+  typeof result === "string"
+    ? result
+    : result?.response;
+
+return Response.json({
+  reply: reply || "AI returned an empty response.",
+  debug: {
+    resultType: typeof result,
+    resultKeys:
+      result && typeof result === "object"
+        ? Object.keys(result)
+        : []
+  }
+});
+
           messages: [
             {
               role: "system",
