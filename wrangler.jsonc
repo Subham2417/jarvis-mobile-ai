@@ -1,1 +1,16 @@
 
+{
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
+  "name": "jarvis-mobile-ai",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-19",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS"
+  },
+  "ai": {
+    "binding": "AI"
+  }
+}
+
