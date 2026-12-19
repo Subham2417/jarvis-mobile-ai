@@ -5,17 +5,29 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    // Backend health check
+    if (url.pathname === "/api/chat" && request.method === "GET") {
+      return Response.json({
+        service: "JARVIS Backend",
+        status: "running",
+        aiBinding: Boolean(env.AI),
+        message: "Backend is responding."
+      });
+    }
+
+    // AI chat endpoint
     if (url.pathname === "/api/chat" && request.method === "POST") {
       try {
-        const { message } = await request.json();
+        if (!env.AI) {
+          throw new Error("Workers AI binding AI is missing.");
+        }
 
-        if (
-          typeof message !== "string" ||
-          !message.trim() ||
-          message.length > 4000
-        ) {
+        const body = await request.json();
+        const message = body.message;
+
+        if (typeof message !== "string" || !message.trim()) {
           return Response.json(
-            { error: "Please enter a valid message." },
+            { error: "A message is required." },
             { status: 400 }
           );
         }
@@ -24,7 +36,7 @@ export default {
           messages: [
             {
               role: "system",
-              content: "You are JARVIS, a helpful, intelligent personal AI assistant. Be concise, friendly and capable."
+              content: "You are JARVIS, a helpful personal AI assistant."
             },
             {
               role: "user",
@@ -34,14 +46,13 @@ export default {
         });
 
         return Response.json({
-          reply: result.response || "I couldn't generate a response."
+          reply: result.response || "No response received."
         });
 
       } catch (error) {
-        return Response.json(
-          { error: "AI service unavailable. Please try again." },
-          { status: 500 }
-        );
+        return Response.json({
+          error: error.message || "AI request failed."
+        }, { status: 500 });
       }
     }
 
