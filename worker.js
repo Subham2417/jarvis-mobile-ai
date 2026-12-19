@@ -46,7 +46,20 @@ export default {
         });
 
         return Response.json({
-          reply: result.response || "No response received."
+          const reply =
+  typeof result === "string"
+    ? result
+    : result?.response;
+
+return Response.json({
+  reply: reply || "AI returned an empty response.",
+  debug: {
+    resultType: typeof result,
+    resultKeys: result && typeof result === "object"
+      ? Object.keys(result)
+      : []
+  }
+});
         });
 
       } catch (error) {
