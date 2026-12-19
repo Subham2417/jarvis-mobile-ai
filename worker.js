@@ -45,13 +45,12 @@ export default {
           ]
         });
 
-        const reply =
-          typeof result === "string"
-            ? result
-            : result?.response;
-
         return Response.json({
-          reply: reply || "AI returned an empty response.",
+  reply: (
+    typeof result === "string"
+      ? result
+      : result?.response
+  ) || "AI returned an empty response.",
           debug: {
             resultType: typeof result,
             resultKeys:
