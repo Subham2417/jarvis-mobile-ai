@@ -3,247 +3,251 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#030914">
-<title>JARVIS Mobile</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b18">
+<title>JARVIS | Personal AI</title>
 
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#030914;color:#dff8ff;
- font-family:-apple-system,BlinkMacSystemFont,sans-serif;
- min-height:100vh;overflow-x:hidden;
+ margin:0;background:#050b18;color:#e7f5ff;
+ font-family:Arial,sans-serif;min-height:100vh;
 }
-.app{
- max-width:500px;margin:auto;min-height:100vh;
- padding:24px 20px 30px;
- background:radial-gradient(ellipse at 50% 35%,#102c48 0%,#061323 42%,#030914 80%);
-}
-header{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:21px;letter-spacing:5px;font-weight:700;color:#7ceaff}
-.status{font-size:10px;color:#48d9ff;letter-spacing:2px}
-.line{height:1px;background:#174363;margin:22px 0}
-h2{text-align:center;font-size:12px;letter-spacing:5px;color:#69dfff;font-weight:400}
+header{text-align:center;padding:22px 12px}
+header h1{letter-spacing:8px;color:#43cfff;margin:5px}
+header p{color:#829eb8;font-size:12px;letter-spacing:3px}
 .reactor{
- width:245px;height:245px;margin:45px auto 25px;
- border-radius:50%;display:grid;place-items:center;position:relative;
- background:radial-gradient(circle,#0c3150 0%,#06182a 50%,#07101e 70%);
- box-shadow:0 0 25px #0874a8,0 0 65px #07517a55,inset 0 0 30px #1b9bd655;
+ width:145px;height:145px;border:2px solid #26baff;
+ border-radius:50%;margin:22px auto;
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:0 0 20px #008cff, inset 0 0 25px #007bff;
+ animation:pulse 2s infinite;
 }
-.reactor:before,.reactor:after{
- content:"";position:absolute;border-radius:50%;
- border:2px solid transparent;
+.reactor span{font-size:35px;color:#65dfff}
+@keyframes pulse{
+ 50%{box-shadow:0 0 40px #008cff,inset 0 0 40px #007bff}
 }
-.reactor:before{
- inset:7px;border-top-color:#38d9ff;border-bottom-color:#1472a9;
- animation:spin 8s linear infinite;
+.status{text-align:center;color:#58d9ff;font-size:13px}
+.modes{display:flex;justify-content:center;gap:12px;margin:20px}
+button{
+ background:#10253c;color:#65dfff;border:1px solid #1689c9;
+ padding:12px 17px;border-radius:8px;cursor:pointer;
 }
-.reactor:after{
- inset:22px;border-left-color:#1b9bce;border-right-color:#5deaff;
- animation:spin 5s linear infinite reverse;
+button:disabled{opacity:.5}
+button.active{background:#07517c}
+main{max-width:650px;margin:auto;padding:12px}
+#chat{
+ height:290px;overflow-y:auto;border:1px solid #17436a;
+ border-radius:12px;padding:15px;background:#071322;
 }
-.core{
- width:125px;height:125px;border-radius:50%;
- background:radial-gradient(circle,#b9faff 0%,#36c9ff 12%,#0872ae 48%,#06182a 75%);
- box-shadow:0 0 25px #39d9ff,0 0 55px #0789cf;
- animation:pulse 2s ease-in-out infinite;
-}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes pulse{50%{transform:scale(.91);box-shadow:0 0 45px #39d9ff}}
-.reactor.listening .core{background:radial-gradient(circle,#fff 0%,#6affed 20%,#0872ae 65%)}
-.reactor.thinking{animation:pulse 1s infinite}
-.state{text-align:center;color:#66dfff;font-size:13px;letter-spacing:3px}
-.sub{text-align:center;color:#7895aa;font-size:11px;margin-top:9px}
-.modes{display:flex;gap:10px;margin:30px 0}
-.mode{
- flex:1;border:1px solid #174363;background:#091a2c;
- color:#91afc2;border-radius:10px;padding:13px 5px;
- font-size:12px;
-}
-.mode.active{border-color:#35cfff;color:#64e5ff;background:#0d2940}
-.chat{
- border:1px solid #153d59;background:#061323;
- border-radius:13px;padding:15px;min-height:110px;
- max-height:230px;overflow:auto;
-}
-.chat-title{font-size:10px;letter-spacing:3px;color:#4bcfff;margin-bottom:12px}
-.message{font-size:13px;line-height:1.6;margin:9px 0;overflow-wrap:anywhere}
-.user{color:#d9f6ff}
-.jarvis{color:#54dfff}
-.controls{display:flex;gap:10px;margin-top:16px}
-button{cursor:pointer;font-family:inherit}
-.mic{
- flex:1;background:linear-gradient(135deg,#0a6a9a,#0d3151);
- border:1px solid #4bdcff;border-radius:12px;
- padding:17px;color:white;font-weight:600;letter-spacing:2px;
-}
-.mic:disabled{opacity:.5}
-.clear{
- background:#101f31;color:#8caec2;border:1px solid #21415a;
- border-radius:12px;padding:0 17px;
-}
+.message{margin:12px 0;line-height:1.5;white-space:pre-wrap}
+.user{color:#9de9ff}
+.ai{color:#e6f4ff}
+.system{color:#91a7ba;font-size:13px}
 .inputrow{display:flex;gap:8px;margin-top:12px}
 input{
- min-width:0;flex:1;background:#071526;border:1px solid #1d4561;
- border-radius:9px;padding:13px;color:white;font-size:14px;
+ flex:1;min-width:0;background:#0b1c30;color:white;
+ border:1px solid #23608a;border-radius:8px;padding:13px;
 }
-.send{background:#0b5d83;border:0;color:white;padding:0 18px;border-radius:9px}
-footer{text-align:center;color:#49667a;font-size:10px;letter-spacing:2px;margin-top:28px}
+.actions{display:flex;gap:8px;margin-top:10px}
+.actions button{flex:1}
+footer{text-align:center;color:#607b94;font-size:11px;padding:25px}
 </style>
 </head>
 
 <body>
-<div class="app">
+
 <header>
- <div class="logo">J.A.R.V.I.S</div>
- <div class="status" id="connection">SYSTEM READY</div>
+<h1>J.A.R.V.I.S</h1>
+<p>JUST A RATHER VERY INTELLIGENT SYSTEM</p>
+<div class="reactor"><span>J</span></div>
+<div class="status" id="status">SYSTEM INITIALISING...</div>
 </header>
 
-<div class="line"></div>
-<h2>JUST A RATHER VERY INTELLIGENT SYSTEM</h2>
-
-<div class="reactor" id="reactor">
- <div class="core"></div>
-</div>
-
-<div class="state" id="state">AWAITING COMMAND</div>
-<div class="sub" id="sub">ALL SYSTEMS STANDING BY</div>
-
 <div class="modes">
- <button class="mode active" id="online">ONLINE AI</button>
- <button class="mode" id="offline">OFFLINE AI</button>
+<button id="onlineBtn" class="active" onclick="setMode('online')">ONLINE AI</button>
+<button id="offlineBtn" onclick="setMode('offline')">OFFLINE MODE</button>
 </div>
 
-<div class="chat" id="chat">
- <div class="chat-title">COMMUNICATION CHANNEL</div>
- <div class="message jarvis">JARVIS: Good day. Your interface is operational. AI connection is awaiting configuration.</div>
-</div>
-
-<div class="controls">
- <button class="mic" id="mic">🎙 ACTIVATE JARVIS</button>
- <button class="clear" id="clear">CLEAR</button>
+<main>
+<div id="chat">
+<div class="message ai">JARVIS: Good day. Systems are ready. How may I assist you?</div>
 </div>
 
 <div class="inputrow">
- <input id="input" placeholder="Type a command..." autocomplete="off">
- <button class="send" id="send">SEND</button>
+<input id="message" placeholder="Talk to JARVIS..." autocomplete="off">
+<button id="sendBtn" onclick="sendMessage()">SEND</button>
 </div>
 
-<footer>JARVIS MOBILE · PERSONAL AI SYSTEM</footer>
+<div class="actions">
+<button onclick="startVoice()">🎙 SPEAK</button>
+<button onclick="stopSpeaking()">🔇 STOP VOICE</button>
 </div>
+</main>
+
+<footer>
+JARVIS PERSONAL AI SYSTEM · CLOUD + LOCAL COMMANDS
+</footer>
 
 <script>
-const $=id=>document.getElementById(id);
-let mode="online",recognition=null,listening=false;
+let mode = "online";
+let busy = false;
 
-function status(main,detail){
- $("state").textContent=main;
- $("sub").textContent=detail;
+const chat = document.getElementById("chat");
+const input = document.getElementById("message");
+const statusText = document.getElementById("status");
+const sendBtn = document.getElementById("sendBtn");
+
+function addMessage(text, type) {
+ const div = document.createElement("div");
+ div.className = "message " + type;
+ div.textContent = (type === "user" ? "YOU: " :
+ type === "ai" ? "JARVIS: " : "SYSTEM: ") + text;
+ chat.appendChild(div);
+ chat.scrollTop = chat.scrollHeight;
 }
 
-function addMessage(who,text){
- const div=document.createElement("div");
- div.className="message "+who;
- div.textContent=(who==="user"?"YOU: ":"JARVIS: ")+text;
- $("chat").appendChild(div);
- $("chat").scrollTop=$("chat").scrollHeight;
+function setMode(value) {
+ mode = value;
+ document.getElementById("onlineBtn").classList.toggle("active", value === "online");
+ document.getElementById("offlineBtn").classList.toggle("active", value === "offline");
+ statusText.textContent = value === "online" ? "ONLINE MODE SELECTED" : "OFFLINE MODE ACTIVE";
+ addMessage(value === "online" ?
+ "Online AI selected. Ready to connect to the secure AI service." :
+ "Offline mode selected. Basic local commands are available.", "system");
 }
 
-function speak(text){
- if(!("speechSynthesis" in window))return;
- speechSynthesis.cancel();
- const utterance=new SpeechSynthesisUtterance(text);
- utterance.rate=1;
- utterance.pitch=0.95;
- speechSynthesis.speak(utterance);
+function speak(text) {
+ if (!("speechSynthesis" in window)) return;
+ window.speechSynthesis.cancel();
+ const utterance = new SpeechSynthesisUtterance(text);
+ utterance.rate = 1;
+ utterance.pitch = 1;
+ window.speechSynthesis.speak(utterance);
 }
 
-function respond(text){
- addMessage("user",text);
- status("PROCESSING","AI ENGINE NOT CONNECTED");
- addMessage("jarvis",
-  mode==="online"
-  ? "Online AI is selected. The secure AI service has not yet been connected."
-  : "Offline AI is selected. A compatible local model has not yet been installed.");
- status("AWAITING COMMAND","VOICE AND INTERFACE READY");
+function stopSpeaking() {
+ if ("speechSynthesis" in window) window.speechSynthesis.cancel();
 }
 
-function send(){
- const text=$("input").value.trim();
- if(!text)return;
- $("input").value="";
- respond(text);
+function offlineReply(message) {
+ const q = message.toLowerCase();
+
+ if (q.includes("hello") || q.includes("hi jarvis"))
+ return "Hello! I am online with you in spirit, but currently operating in local mode.";
+
+ if (q.includes("time"))
+ return "The current time is " + new Date().toLocaleTimeString();
+
+ if (q.includes("date"))
+ return "Today's date is " + new Date().toLocaleDateString();
+
+ if (q.includes("your name"))
+ return "I am JARVIS, your personal assistant.";
+
+ if (q.includes("who are you"))
+ return "I am your personal JARVIS assistant.";
+
+ if (q.includes("help"))
+ return "I can tell you the date and time, identify myself and respond to basic commands while offline.";
+
+ return "I am in offline mode. I can currently handle basic commands, but advanced AI responses require an internet connection.";
 }
 
-$("send").onclick=send;
-$("input").addEventListener("keydown",e=>{
- if(e.key==="Enter")send();
-});
+async function sendMessage() {
+ const message = input.value.trim();
+ if (!message || busy) return;
 
-$("online").onclick=()=>{
- mode="online";
- $("online").classList.add("active");
- $("offline").classList.remove("active");
- $("connection").textContent="ONLINE MODE SELECTED";
- status("ONLINE MODE","AI SERVICE NOT YET CONNECTED");
-};
+ input.value = "";
+ addMessage(message, "user");
 
-$("offline").onclick=()=>{
- mode="offline";
- $("offline").classList.add("active");
- $("online").classList.remove("active");
- $("connection").textContent="OFFLINE MODE SELECTED";
- status("OFFLINE MODE","LOCAL MODEL NOT YET INSTALLED");
-};
-
-$("clear").onclick=()=>{
- $("chat").innerHTML='<div class="chat-title">COMMUNICATION CHANNEL</div>';
-};
-
-function stopListening(){
- listening=false;
- $("reactor").classList.remove("listening");
- $("mic").textContent="🎙 ACTIVATE JARVIS";
- status("AWAITING COMMAND","ALL SYSTEMS STANDING BY");
-}
-
-function startListening(){
- const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SpeechRecognition){
-  status("MIC UNAVAILABLE","USE THE TEXT INPUT OR CHECK BROWSER SUPPORT");
-  return;
+ if (mode === "offline") {
+   const reply = offlineReply(message);
+   addMessage(reply, "ai");
+   speak(reply);
+   return;
  }
- if(listening){
-  recognition.stop();
-  return;
- }
- recognition=new SpeechRecognition();
- recognition.lang="en-IN";
- recognition.continuous=false;
- recognition.interimResults=false;
 
- recognition.onstart=()=>{
-  listening=true;
-  $("reactor").classList.add("listening");
-  $("mic").textContent="■ STOP LISTENING";
-  status("LISTENING","SPEAK YOUR COMMAND");
+ if (!navigator.onLine) {
+   const reply = offlineReply(message);
+   addMessage("Internet unavailable. " + reply, "ai");
+   speak(reply);
+   return;
+ }
+
+ busy = true;
+ sendBtn.disabled = true;
+ statusText.textContent = "JARVIS IS THINKING...";
+
+ try {
+   const response = await fetch("/api/chat", {
+     method: "POST",
+     headers: {"Content-Type":"application/json"},
+     body: JSON.stringify({message})
+   });
+
+   const data = await response.json();
+
+   if (!response.ok) throw new Error(data.error || "AI service error");
+
+   const reply = data.reply || "I received an empty response.";
+   addMessage(reply, "ai");
+   speak(reply);
+   statusText.textContent = "ONLINE AI CONNECTED";
+
+ } catch(error) {
+   addMessage("Connection error: " + error.message, "system");
+   statusText.textContent = "AI CONNECTION UNAVAILABLE";
+ } finally {
+   busy = false;
+   sendBtn.disabled = false;
+ }
+}
+
+function startVoice() {
+ const Recognition = window.SpeechRecognition ||
+                     window.webkitSpeechRecognition;
+
+ if (!Recognition) {
+   addMessage("Speech recognition is not supported in this browser. You can still type messages.", "system");
+   return;
+ }
+
+ const recognition = new Recognition();
+ recognition.lang = "en-IN";
+ recognition.interimResults = false;
+
+ recognition.onstart = () => {
+   statusText.textContent = "LISTENING...";
  };
- recognition.onresult=e=>{
-  const text=e.results[0][0].transcript;
-  $("input").value=text;
-  stopListening();
-  send();
+
+ recognition.onresult = (event) => {
+   input.value = event.results[0][0].transcript;
+   sendMessage();
  };
- recognition.onerror=e=>{
-  stopListening();
-  status("MIC ERROR",e.error);
+
+ recognition.onerror = () => {
+   statusText.textContent = "VOICE INPUT UNAVAILABLE";
  };
- recognition.onend=()=>stopListening();
+
  recognition.start();
 }
 
-$("mic").onclick=startListening;
+input.addEventListener("keydown", event => {
+ if (event.key === "Enter") sendMessage();
+});
+
+window.addEventListener("online", () => {
+ statusText.textContent = "INTERNET AVAILABLE";
+});
+
+window.addEventListener("offline", () => {
+ statusText.textContent = "OFFLINE";
+});
+
+statusText.textContent = navigator.onLine ?
+ "SYSTEM READY · ONLINE" : "SYSTEM READY · OFFLINE";
 </script>
+
 </body>
 </html>
-
