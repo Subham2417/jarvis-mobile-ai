@@ -1,5 +1,5 @@
 
-const MODEL = "@cf/meta/llama-3.1-8b-instruct";
+const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 
 export default {
   async fetch(request, env) {
